@@ -1,43 +1,91 @@
-import { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
-import Projects from './components/Projects';
-import Experience from './components/Experience';
-import Contact from './components/Contact';
+import { createElement, useEffect, useState } from 'react'
+import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import { SiLeetcode } from 'react-icons/si'
+import Navbar from './components/Navbar'
+import Projects from './components/Projects'
+import About from './components/About'
+import Hero from './components/Hero'
+import Skills from './components/Skills'
+import Experience from './components/Experience'
+import Contact from './components/Contact'
 
-function App() {
-  const [darkMode, setDarkMode] = useState(true);
+const links = ['Home', 'Projects', 'About', 'Experience']
+const social = [
+  [FaGithub, 'GitHub', 'https://github.com/dharsha2005'],
+  [FaLinkedin, 'LinkedIn', 'https://linkedin.com/in/dharshan-b-523468291'],
+  [SiLeetcode, 'LeetCode', 'https://leetcode.com/u/Dharshanbala'],
+]
 
+export default function App() {
+  const [paused, setPaused] = useState(
+    () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+  )
+  const [active, setActive] = useState('Home')
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
+    const sections = links.map((name) =>
+      document.getElementById(name.toLowerCase()),
+    )
+    function scroll() {
+      setActive(
+        links[
+          sections.findLastIndex(
+            (el) => el.getBoundingClientRect().top < innerHeight * 0.38,
+          )
+        ] || 'Home',
+      )
+      document.documentElement.style.setProperty(
+        '--progress',
+        scrollY /
+          Math.max(1, document.documentElement.scrollHeight - innerHeight),
+      )
     }
-  }, [darkMode]);
-
-  const toggleTheme = () => {
-    setDarkMode(!darkMode);
-  };
-
+    const reveal = new IntersectionObserver((entries) =>
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('seen')
+          reveal.unobserve(entry.target)
+        }
+      }),
+    )
+    document.querySelectorAll('.reveal').forEach((el) => reveal.observe(el))
+    scroll()
+    window.addEventListener('scroll', scroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', scroll)
+      reveal.disconnect()
+    }
+  }, [])
+  const profiles = (
+    <div className="profiles">
+      {social.map(([icon, name, url]) => (
+        <a
+          aria-label={name}
+          key={name}
+          href={url}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {createElement(icon)}
+        </a>
+      ))}
+    </div>
+  )
   return (
-    <div className="min-h-screen bg-white dark:bg-dark text-gray-900 dark:text-gray-100 font-sans transition-colors duration-300">
-      <Navbar darkMode={darkMode} toggleTheme={toggleTheme} />
-      <main className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <Hero />
+    <div className={paused ? 'paused' : 'moving'}>
+      <Navbar
+        links={links}
+        active={active}
+        paused={paused}
+        setPaused={setPaused}
+      />
+      <main>
+        <Hero>{profiles}</Hero>
+        <Projects />
         <About />
         <Skills />
-        <Projects />
         <Experience />
-        <Contact />
+        <Contact>{profiles}</Contact>
       </main>
-      <footer className="py-6 text-center text-gray-500 dark:text-gray-400 text-sm">
-        <p>© {new Date().getFullYear()} Dharshan B. All rights reserved.</p>
-      </footer>
     </div>
-  );
+  )
 }
-
-export default App;
