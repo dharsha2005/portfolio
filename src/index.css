@@ -684,3 +684,15 @@ li::marker {
     font-size: 9.2vw;
   }
 }
+
+/* Scroll-triggered upside-down web swing; decorative and non-interactive. */
+.swing-entry { height: 0; position: relative; z-index: 3; pointer-events: none; }
+.swing-entry svg { position: absolute; right: 4%; top: -22px; overflow: visible; }
+.swing-entry.reverse svg { right: auto; left: 4%; }
+.swing-rider { transform-origin: 80px 0; opacity: 0; }
+.moving .swing-entry.seen .swing-rider { animation: reverse-web-swing 2.2s ease-in-out both; }
+.moving .swing-entry.reverse.seen .swing-rider { animation-name: reverse-web-swing-left; }
+@keyframes reverse-web-swing { 0% { transform: translateY(-180px) rotate(-70deg); opacity: 0; } 22% { opacity: 1; } 45% { transform: translateY(0) rotate(24deg); opacity: 1; } 68% { transform: rotate(-18deg); opacity: 1; } 100% { transform: translateY(-180px) rotate(55deg); opacity: 0; } }
+@keyframes reverse-web-swing-left { 0% { transform: translateY(-180px) rotate(70deg); opacity: 0; } 22% { opacity: 1; } 45% { transform: rotate(-24deg); opacity: 1; } 68% { transform: rotate(18deg); opacity: 1; } 100% { transform: translateY(-180px) rotate(-55deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .swing-entry { display: none; } }
+@media (max-width: 780px) { .swing-entry svg { width: 76px; height: 100px; } }
