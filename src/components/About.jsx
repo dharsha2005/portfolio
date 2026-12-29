@@ -2,7 +2,7 @@ export default function About() {
   return (
     <section className="wrap chapter split reveal" id="about">
       <figure>
-        <img src="/profile.jpeg" width="300" height="300" alt="Dharshan B" />
+        <img src="/Professional%20Portrait%20with%20Halo%20Glow.png" width="300" height="300" alt="Dharshan B" />
         <figcaption className="tag">Erode, Tamil Nadu</figcaption>
       </figure>
       <div>
