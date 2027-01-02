@@ -1,3 +1,19 @@
+import {
+  FiCode,
+  FiLayout,
+  FiServer,
+  FiDatabase,
+  FiGitBranch,
+  FiCheckCircle,
+} from 'react-icons/fi'
+const icons = {
+  Languages: FiCode,
+  Frontend: FiLayout,
+  Backend: FiServer,
+  Databases: FiDatabase,
+  Delivery: FiGitBranch,
+  Testing: FiCheckCircle,
+}
 const skills = {
   Languages: 'JavaScript, TypeScript, Python, Java, SQL',
   Frontend: 'React, Next.js, HTML, CSS, Vite',
@@ -13,12 +29,21 @@ export default function Skills() {
         My <span>toolkit</span>
       </h2>
       <dl>
-        {Object.entries(skills).map(([label, list]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{list}</dd>
-          </div>
-        ))}
+        {Object.entries(skills).map(([label, list]) => {
+          const Icon = icons[label]
+          return (
+            <div key={label}>
+              <dt>
+                <Icon /> {label}
+              </dt>
+              <dd>
+                {list.split(', ').map((skill) => (
+                  <span key={skill}>{skill}</span>
+                ))}
+              </dd>
+            </div>
+          )
+        })}
       </dl>
     </section>
   )

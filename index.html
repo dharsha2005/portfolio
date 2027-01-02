@@ -17,10 +17,20 @@
       property="og:image"
       content="https://portfolio-pdti.onrender.com/Professional%20Portrait%20with%20Halo%20Glow.png"
     />
+    <link rel="canonical" href="https://portfolio-pdti.onrender.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://portfolio-pdti.onrender.com/" />
+    <meta name="twitter:card" content="summary" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light')
+          document.documentElement.dataset.theme = 'light'
+      } catch {}
+    </script>
     <title>Dharshan B • Full Stack Developer</title>
     <link rel="icon" href="/db.svg" />
   </head>
-  <body style="margin: 0; background: #090e15">
+  <body style="margin: 0">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

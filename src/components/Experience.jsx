@@ -19,8 +19,13 @@ export default function Experience() {
             I also built a MariaDB-backed API to show the five latest invoices
             directly on each customer form.
           </p>
+          <div className="education">
+            <small>2023 – 2027 · Perundurai</small>
+            <h3>B.Tech in Information Technology</h3>
+            <strong>Kongu Engineering College</strong>
+          </div>
         </div>
-        <div>
+        <div className="awards">
           <h3>Certifications</h3>
           <ul>
             <li>MongoDB Associate Developer</li>

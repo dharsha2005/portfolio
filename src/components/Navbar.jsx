@@ -1,9 +1,22 @@
 import { useState } from 'react'
 import { FaPause, FaPlay, FaBars, FaTimes } from 'react-icons/fa'
-import { FiArrowUpRight } from 'react-icons/fi'
+import { FiArrowUpRight, FiSun, FiMoon } from 'react-icons/fi'
 
 export default function Navbar({ links, active, paused, setPaused }) {
   const [open, setOpen] = useState(false)
+  const [light, setLight] = useState(
+    () => document.documentElement.dataset.theme === 'light',
+  )
+  function toggleTheme() {
+    const theme = light ? 'dark' : 'light'
+    document.documentElement.dataset.theme = theme
+    setLight(!light)
+    try {
+      localStorage.setItem('portfolio-theme', theme)
+    } catch {
+      /* Storage may be disabled. */
+    }
+  }
   return (
     <header
       onKeyDown={(e) => {
@@ -32,6 +45,13 @@ export default function Navbar({ links, active, paused, setPaused }) {
             </a>
           ))}
         </nav>
+        <button
+          className="theme"
+          onClick={toggleTheme}
+          aria-label={light ? 'Use dark theme' : 'Use light theme'}
+        >
+          {light ? <FiMoon /> : <FiSun />}
+        </button>
         <button
           className="motion"
           aria-label={paused ? 'Play animations' : 'Pause animations'}

@@ -1,9 +1,12 @@
 export default function About() {
   return (
     <section className="wrap chapter split reveal" id="about">
-      <h2>
-        Behind the <span>code.</span>
-      </h2>
+      <div>
+        <div className="label">About me</div>
+        <h2>
+          Behind the <span>code.</span>
+        </h2>
+      </div>
       <div>
         <p>
           I'm Dharshan, a final-year IT student at Kongu Engineering College,
@@ -16,9 +19,7 @@ export default function About() {
           with the rules people follow at work and turn them into checks in the
           interface and the API.
         </p>
-        <strong>
-          B.Tech in Information Technology · 2023–2027 (expected) · CGPA 8.09
-        </strong>
+        <strong>B.Tech in Information Technology · 2023–2027 (expected)</strong>
       </div>
     </section>
   )

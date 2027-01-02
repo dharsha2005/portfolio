@@ -1,4 +1,6 @@
-import { createElement, useState } from 'react'
+import Study from './Study'
+import ProjectArt from './ProjectArt'
+import { useState } from 'react'
 import { FaGithub } from 'react-icons/fa'
 import {
   FiMic,
@@ -129,6 +131,16 @@ function Interview() {
 
 export default function Projects() {
   const [filter, setFilter] = useState('All')
+  const [query, setQuery] = useState('')
+  const matches = projects.filter(
+    ({ name, stack, summary, demo }) =>
+      (filter === 'All' ||
+        filter === (demo ? 'Full stack' : 'Computer vision')) &&
+      [name, stack, summary]
+        .join(' ')
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  )
   return (
     <section className="wrap chapter reveal" id="projects">
       <div className="sectionHead">
@@ -147,30 +159,45 @@ export default function Projects() {
           ))}
         </div>
       </div>
-      <div className={filter === 'All' ? 'grid' : 'grid filtered'}>
+      <div className="searchBar">
+        <input
+          type="search"
+          placeholder="Search projects or technologies"
+          aria-label="Search projects"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+        />
+        <span role="status">
+          {matches.length} of {projects.length} projects
+        </span>
+        {(query || filter !== 'All') && (
+          <button
+            onClick={() => {
+              setQuery('')
+              setFilter('All')
+            }}
+          >
+            Reset
+          </button>
+        )}
+      </div>
+      {!matches.length && (
+        <p>No matching projects. Try Python, React or MongoDB.</p>
+      )}
+      <div className="grid">
         {projects.map((project, i) => {
           const { name, repo, icon, demo, summary, stack, featured } = project
-          if (
-            filter !== 'All' &&
-            filter !== (demo ? 'Full stack' : 'Computer vision')
-          )
-            return null
+          if (!matches.includes(project)) return null
           return (
             <article key={name} className={featured ? 'featured' : undefined}>
-              {featured ? (
-                <Interview />
-              ) : (
-                <div className={'art tone' + i} aria-hidden="true">
-                  <b>#{String(i + 1).padStart(2, '0')}</b>
-                  {createElement(icon)}
-                </div>
-              )}
+              {featured ? <Interview /> : <ProjectArt index={i} icon={icon} />}
               <div className="details">
                 {featured && <div className="label">Featured project</div>}
                 <h3>{name}</h3>
                 <small>{stack}</small>
                 <p>{summary}</p>
                 <div className="actions">
+                  <Study project={project} />
                   {demo && (
                     <a
                       href={demo}

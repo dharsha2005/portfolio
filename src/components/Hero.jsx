@@ -33,7 +33,7 @@ export default function Hero({ children }) {
         <figure className="portrait">
           <div className="rings" aria-hidden="true" />
           <img
-            src="/Professional%20Portrait%20with%20Halo%20Glow.png"
+            src="/portrait.webp"
             fetchPriority="high"
             width="400"
             height="400"
@@ -48,6 +48,17 @@ export default function Hero({ children }) {
             <FiMapPin /> Erode, Tamil Nadu
           </figcaption>
         </figure>
+      </div>
+      <div className="wrap facts">
+        <a href="#projects">
+          <b>07</b>Selected projects
+        </a>
+        <a href="#experience">
+          <b>05</b>Months at Aerele
+        </a>
+        <a href="#about">
+          <b>2027</b>Expected graduation
+        </a>
       </div>
     </section>
   )

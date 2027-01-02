@@ -90,7 +90,7 @@ nav,
 .status,
 figcaption,
 .email,
-.actions a,
+.actions > a,
 .profiles a {
   display: flex;
   align-items: center;
@@ -453,14 +453,14 @@ small {
   flex-wrap: wrap;
   font-weight: 650;
 }
-.actions a {
+.actions > a {
   gap: 7px;
   min-height: 36px;
 }
-.actions a:first-child {
+.actions > a:first-of-type {
   color: var(--accent);
 }
-.actions a:hover {
+.actions > a:hover {
   text-decoration: underline;
 }
 .repoVisibility {
@@ -524,44 +524,43 @@ small {
 }
 .art {
   --tone: #86dbbe;
-  height: 125px;
   position: relative;
-  overflow: hidden;
   display: grid;
   place-items: center;
+  height: 205px;
   color: var(--tone);
-  background: radial-gradient(
-    ellipse at center,
-    color-mix(in srgb, var(--tone) 24%, #09101c),
-    #0a131e
+  background: linear-gradient(
+    115deg,
+    #0c1725,
+    color-mix(in srgb, var(--tone) 24%, #09101c)
   );
 }
 .art:before {
   content: '';
   position: absolute;
-  inset: -80%;
-  background: repeating-radial-gradient(
-    ellipse at center,
-    transparent 0 13px,
-    currentColor 14px,
-    transparent 15px
-  );
-  opacity: 0.2;
-  transform: rotate(-12deg);
+  inset: 0;
+  background: radial-gradient(currentColor 0.8px, transparent 1px) 0 0/13px 13px;
+  opacity: 0.17;
 }
-.art svg {
+.diagram {
   position: relative;
-  font-size: 66px;
-  background: #101823;
-  padding: 13px;
-  border-radius: 18px;
-  box-shadow: 0 7px 30px #0006;
+  width: min(66%, 260px);
+  height: 140px;
+  margin-top: 30px;
 }
-.art b {
+.artTitle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
   position: absolute;
+  top: 18px;
   left: 22px;
-  top: 20px;
-  font: 13px monospace;
+  font: 12px monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.artTitle svg {
+  font-size: 17px;
 }
 .tone2 {
   --tone: #a7a0ff;
@@ -801,4 +800,298 @@ li::marker {
     opacity: 0.3;
     transform: translateY(12px);
   }
+}
+.theme,
+.study,
+.emailTools,
+.searchBar,
+.studyBar,
+dt,
+dd,
+.facts,
+.facts a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.theme {
+  font-size: 20px;
+  justify-content: center;
+  padding: 8px;
+}
+.facts {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 25px 0;
+  position: relative;
+}
+.facts a {
+  font-size: 15px;
+  color: var(--sub);
+  gap: 16px;
+}
+.facts b {
+  color: var(--ink);
+  font-size: 32px;
+  letter-spacing: -0.055em;
+}
+.facts a:hover b {
+  color: var(--accent);
+}
+.searchBar,
+.emailTools {
+  flex-wrap: wrap;
+  margin-top: 25px;
+  color: var(--sub);
+  font-size: 14px;
+  gap: 16px;
+}
+.searchBar input {
+  padding: 13px 16px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  width: min(100%, 350px);
+}
+.searchBar input::placeholder {
+  color: var(--sub);
+}
+.searchBar button,
+.study,
+.studyBar button {
+  color: var(--accent);
+  font-weight: 700;
+}
+.searchBar button:hover,
+.study:hover {
+  text-decoration: underline;
+}
+.study {
+  min-height: 40px;
+  gap: 7px;
+}
+.actions {
+  gap: 12px 20px;
+  font-size: 15px;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog {
+  width: min(92vw, 645px);
+  max-height: 88dvh;
+  padding: 0;
+  border-radius: 21px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #02060ed9;
+  backdrop-filter: blur(5px);
+}
+.paper {
+  padding: clamp(20px, 4vw, 40px);
+  font-weight: 400;
+}
+.studyBar {
+  justify-content: space-between;
+  margin-bottom: 20px;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  padding: 6px 0;
+}
+.studyBar button {
+  font-size: 23px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
+.paper h4 {
+  font-size: 21px;
+  line-height: 1.35;
+  margin: 22px 0 0;
+}
+.routing {
+  margin-bottom: 20px;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: 12px;
+}
+.routing input {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  accent-color: var(--accent);
+}
+.routing output {
+  color: var(--accent);
+}
+dt {
+  font-size: 13px;
+}
+dt svg {
+  font-size: 21px;
+}
+dd {
+  flex-wrap: wrap;
+  gap: 7px;
+}
+dd span {
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 9px;
+  background: var(--panel);
+}
+.history > div:first-child {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+.history small {
+  position: relative;
+}
+.history small:before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: -30px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.education {
+  margin-top: 36px;
+}
+.awards {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: clamp(18px, 3vw, 36px);
+  border-radius: 18px;
+  align-self: start;
+}
+.awards li {
+  margin-bottom: 10px;
+}
+.awards ul:last-child {
+  margin-bottom: 0;
+}
+:root[data-theme='light'] {
+  --bg: #f7fafc;
+  --panel: white;
+  --ink: #101e2d;
+  --sub: #45596d;
+  --line: #cedee6;
+  --accent: #006858;
+  color-scheme: light;
+}
+[data-theme='light'] header {
+  background: #f7fafcf7;
+}
+[data-theme='light'] #home {
+  background:
+    radial-gradient(ellipse 46% 80% at 75% 48%, #c1eee6, transparent), var(--bg);
+}
+[data-theme='light'] #contact {
+  background: linear-gradient(145deg, #d9f6f0, var(--bg));
+}
+[data-theme='light'] .btn:not(.outline),
+[data-theme='light'] figcaption {
+  color: white;
+}
+[data-theme='light'] .btn:not(.outline):hover {
+  background: #084a41;
+}
+[data-theme='light'] .filters button:is(:hover, [aria-pressed='true']) {
+  background: #ccf2e8;
+}
+[data-theme='light'] .screen {
+  --accent: #60ebcf;
+  --sub: #adbbcd;
+  color: white;
+}
+[data-theme='light'] .rings,
+[data-theme='light'] .rings:before,
+[data-theme='light'] .rings:after {
+  border-color: #00685833;
+}
+[data-theme='light'] .repoVisibility {
+  border-color: var(--line);
+}
+@media (max-width: 950px) {
+  .bar {
+    gap: 7px;
+  }
+  nav {
+    gap: 13px;
+    font-size: 14px;
+  }
+  .facts a {
+    gap: 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .facts {
+    align-items: flex-start;
+  }
+  .facts a {
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+    font-size: 12px;
+    text-wrap: balance;
+  }
+  .facts b {
+    font-size: 24px;
+  }
+  .searchBar {
+    gap: 12px;
+  }
+  .searchBar input {
+    width: 100%;
+  }
+  .art {
+    height: 175px;
+  }
+  .diagram {
+    height: 110px;
+  }
+  dl {
+    gap: 12px;
+  }
+  .emailTools {
+    gap: 9px;
+  }
+}
+@media (max-width: 390px) {
+  .bar {
+    gap: 3px;
+  }
+  .theme,
+  .motion,
+  .menu {
+    width: 30px;
+  }
+  .compact {
+    padding: 0 9px;
+  }
+  .actions {
+    gap: 8px 15px;
+  }
+}
+.paused * {
+  transition: none !important;
+}
+[data-theme='light'] figcaption svg {
+  color: #60ebcf;
 }
