@@ -344,13 +344,28 @@ article:hover {
   opacity: 0.5;
   background-image: radial-gradient(#0c1024 1.2px, transparent 1.5px);
 }
-.tone1,
-.tone5 {
+.tone2,
+.tone6 {
   --tone: #3260d9;
 }
-.tone2,
-.tone3 {
+.tone3,
+.tone4 {
   --tone: #ffbc28;
+}
+@media (min-width: 651px) {
+  .grid.filtered {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid .featured {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+  .featured .art {
+    flex: 0 0 32%;
+    height: auto;
+    border-bottom: 0;
+    border-right: 3px solid var(--paper);
+  }
 }
 .art b {
   position: absolute;

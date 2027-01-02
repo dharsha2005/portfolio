@@ -1,6 +1,7 @@
 import { createElement, useState } from 'react'
 import { FaGithub } from 'react-icons/fa'
 import {
+  FiMic,
   FiLayers,
   FiShare2,
   FiMapPin,
@@ -11,6 +12,15 @@ import {
 } from 'react-icons/fi'
 
 const projects = [
+  {
+    name: 'MockForge',
+    icon: FiMic,
+    featured: true,
+    demo: 'https://mockforge-dharshan.vercel.app/',
+    summary:
+      'Practise interview questions tailored to your résumé and a job description. Get follow-up questions based on your answers and run Python, Java or JavaScript coding tests in the browser.',
+    stack: 'React · TypeScript · Supabase · PostgreSQL',
+  },
   {
     name: 'Rice Mill Management',
     repo: 'Rice-Mill-System',
@@ -84,15 +94,16 @@ export default function Projects() {
           ))}
         </div>
       </div>
-      <div className="grid">
-        {projects.map(({ name, repo, icon, demo, summary, stack }, i) => {
+      <div className={filter === 'All' ? 'grid' : 'grid filtered'}>
+        {projects.map((project, i) => {
+          const { name, repo, icon, demo, summary, stack, featured } = project
           if (
             filter !== 'All' &&
             filter !== (demo ? 'Full stack' : 'Computer vision')
           )
             return null
           return (
-            <article key={repo}>
+            <article key={name} className={featured ? 'featured' : undefined}>
               <div className={'art tone' + i} aria-hidden="true">
                 <b>#{String(i + 1).padStart(2, '0')}</b>
                 {createElement(icon)}
@@ -112,14 +123,16 @@ export default function Projects() {
                       Live demo <FiArrowUpRight />
                     </a>
                   )}
-                  <a
-                    href={'https://github.com/dharsha2005/' + repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={name + ' source code'}
-                  >
-                    <FaGithub /> Code
-                  </a>
+                  {repo && (
+                    <a
+                      href={'https://github.com/dharsha2005/' + repo}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={name + ' source code'}
+                    >
+                      <FaGithub /> Code
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
