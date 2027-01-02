@@ -76,15 +76,66 @@ const projects = [
     stack: 'Python · OpenCV · NumPy',
   },
 ]
+const prompts = [
+  [
+    'React',
+    'A search page shows results for an older query. How would you fix it?',
+    'Cancel the previous request or ignore stale responses. Debouncing alone can still leave two requests in flight.',
+  ],
+  [
+    'Databases',
+    'Two customers try to book the same home. How do you prevent a double booking?',
+    'Enforce the booking constraint in the database. For fixed slots, use a unique key on the property and slot, then handle a conflict in the UI.',
+  ],
+  [
+    'APIs',
+    'What happens if a client retries a payment request?',
+    'Use an idempotency key for each purchase. Store the outcome so the same key returns the first result without charging twice.',
+  ],
+]
+
+function Interview() {
+  const [index, setIndex] = useState(0)
+  const [hint, setHint] = useState(false)
+  const [topic, question, answer] = prompts[index]
+  return (
+    <div className="interview">
+      <div className="screen">
+        <div className="screenHead">
+          <FiMic /> Sample interview <span>0{index + 1} / 03</span>
+        </div>
+        <div aria-live="polite">
+          <small>{topic}</small>
+          <p>{question}</p>
+          {hint && <div className="hint">{answer}</div>}
+        </div>
+        <div className="controls">
+          <button aria-expanded={hint} onClick={() => setHint(!hint)}>
+            {hint ? 'Hide hint' : 'Show hint'}
+          </button>
+          <button
+            onClick={() => {
+              setIndex((index + 1) % prompts.length)
+              setHint(false)
+            }}
+          >
+            Next question →
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export default function Projects() {
   const [filter, setFilter] = useState('All')
   return (
     <section className="wrap chapter reveal" id="projects">
       <div className="sectionHead">
         <h2>
-          Selected <span>work</span>
+          Selected work<span>.</span>
         </h2>
-        <div className="filters">
+        <div className="filters" role="group" aria-label="Filter projects">
           {['All', 'Full stack', 'Computer vision'].map((f) => (
             <button
               key={f}
@@ -106,11 +157,16 @@ export default function Projects() {
             return null
           return (
             <article key={name} className={featured ? 'featured' : undefined}>
-              <div className={'art tone' + i} aria-hidden="true">
-                <b>#{String(i + 1).padStart(2, '0')}</b>
-                {createElement(icon)}
-              </div>
+              {featured ? (
+                <Interview />
+              ) : (
+                <div className={'art tone' + i} aria-hidden="true">
+                  <b>#{String(i + 1).padStart(2, '0')}</b>
+                  {createElement(icon)}
+                </div>
+              )}
               <div className="details">
+                {featured && <div className="label">Featured project</div>}
                 <h3>{name}</h3>
                 <small>{stack}</small>
                 <p>{summary}</p>

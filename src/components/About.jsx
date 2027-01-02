@@ -1,14 +1,10 @@
 export default function About() {
   return (
     <section className="wrap chapter split reveal" id="about">
-      <figure>
-        <img src="/Professional%20Portrait%20with%20Halo%20Glow.png" width="300" height="300" alt="Dharshan B" />
-        <figcaption className="tag">Erode, Tamil Nadu</figcaption>
-      </figure>
+      <h2>
+        Behind the <span>code.</span>
+      </h2>
       <div>
-        <h2>
-          Behind the <span>code</span>
-        </h2>
         <p>
           I'm Dharshan, a final-year IT student at Kongu Engineering College,
           Perundurai. I like working on both sides of an app. A booking button

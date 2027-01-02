@@ -20,7 +20,7 @@ export default function Navbar({ links, active, paused, setPaused }) {
           D<span>B</span>
           <i>.</i>
         </a>
-        <nav className={open ? 'open' : ''}>
+        <nav id="navigation" className={open ? 'open' : ''}>
           {links.map((name) => (
             <a
               key={name}
@@ -50,6 +50,7 @@ export default function Navbar({ links, active, paused, setPaused }) {
         <button
           className="menu"
           aria-label="Navigation"
+          aria-controls="navigation"
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
