@@ -1,0 +1,33 @@
+name: Portfolio review
+on:
+  push:
+    branches: [portfolio-refresh]
+permissions:
+  contents: write
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --prefix scripts --ignore-scripts --no-save playwright-core@1.56.1
+      - name: Capture public demos on first run
+        if: hashFiles('public/previews/*.jpg') == ''
+        run: |
+          node scripts/previews.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- public/previews/*.jpg
+          git commit -m "Capture public app screens for project previews"
+          git push origin HEAD:refs/heads/portfolio-refresh
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - run: npm run lint
+      - name: Portfolio browser checks
+        if: hashFiles('scripts/check.mjs') != ''
+        run: |
+          npm run preview -- --host 127.0.0.1 &
+          node scripts/check.mjs
