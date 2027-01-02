@@ -14,6 +14,8 @@ import {
 const projects = [
   {
     name: 'MockForge',
+    repo: 'MockForge',
+    privateRepo: true,
     icon: FiMic,
     featured: true,
     demo: 'https://mockforge-dharshan.vercel.app/',
@@ -128,9 +130,21 @@ export default function Projects() {
                       href={'https://github.com/dharsha2005/' + repo}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={name + ' source code'}
+                      aria-label={
+                        project.privateRepo
+                          ? name + ' source code (private GitHub repository)'
+                          : name + ' source code'
+                      }
+                      title={
+                        project.privateRepo
+                          ? 'Sign in to GitHub with an account that has access.'
+                          : undefined
+                      }
                     >
                       <FaGithub /> Code
+                      {project.privateRepo && (
+                        <span className="repoVisibility">Private</span>
+                      )}
                     </a>
                   )}
                 </div>

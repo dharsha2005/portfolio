@@ -415,6 +415,17 @@ small {
   gap: 28px;
   margin-top: auto;
 }
+.featured .actions {
+  flex-wrap: wrap;
+  row-gap: 12px;
+}
+.repoVisibility {
+  color: var(--muted);
+  border: 1px solid #616679;
+  border-radius: 4px;
+  font-size: 12px;
+  padding: 2px 6px;
+}
 .actions a,
 .email {
   gap: 8px;
